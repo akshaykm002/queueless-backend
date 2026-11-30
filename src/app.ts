@@ -32,7 +32,17 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 
-// Error handling middleware
+// Handle undefined routes
+app.use((req, res, next) => {
+  next(
+    new AppError(
+      `Route ${req.originalUrl} not found`,
+      404
+    )
+  );
+});
+
+// Centralized error handling
 app.use(errorHandler);
 
 
