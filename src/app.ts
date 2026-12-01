@@ -4,6 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import { errorHandler } from "./shared/errors/errorHandler.js";
 import { AppError } from "./shared/errors/AppError.js";
+import { env } from "./config/env.js";
 
 const app = express();
 
@@ -13,7 +14,7 @@ app.use(helmet());
 // Cross-Origin Resource Sharing
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin: env.CORS_ORIGIN,
     credentials: true,
   })
 );

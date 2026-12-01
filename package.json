@@ -4,10 +4,12 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-  "dev": "tsx watch src/server.ts",
-  "build": "tsc",
-  "start": "node dist/server.js",
-  "type-check": "tsc --noEmit"
+    "dev": "tsx watch src/server.ts",
+    "dev:type-check": "tsc --noEmit --watch",
+    "dev:check": "concurrently \"npm run dev\" \"npm run dev:type-check\"",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "type-check": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +27,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

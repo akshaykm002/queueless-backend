@@ -1,8 +1,13 @@
-import "dotenv/config";
+
+import { env } from "./config/env.js";
+import { connectDB } from "./infrastructure/database/connection.js";
 import app from "./app.js";
 
-const PORT = Number(process.env.PORT) || 5000;
+await connectDB();
 
-const server = app.listen(PORT, () => {
-  console.log(`QueueLess server running on port ${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(
+    `QueueLess server running on port ${env.PORT}`
+  );
+  console.log(`Environment: ${env.NODE_ENV}`);
 });
