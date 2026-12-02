@@ -2,10 +2,12 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import swaggerUi from "swagger-ui-express";
 import requestLogger from "./middleware/requestLogger.js";
 import { errorHandler } from "./shared/errors/errorHandler.js";
 import { AppError } from "./shared/errors/AppError.js";
 import { env } from "./config/env.js";
+import openApiSpec from "./docs/openApi.js";
 
 const app = express();
 
@@ -36,6 +38,11 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
+app.get("/api-docs.json", (req, res) => {
+  res.json(openApiSpec);
+});
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // Handle undefined routes
 app.use((req, res, next) => {
