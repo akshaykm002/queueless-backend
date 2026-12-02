@@ -2,8 +2,10 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 import swaggerUi from "swagger-ui-express";
 import requestLogger from "./middleware/requestLogger.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 import { errorHandler } from "./shared/errors/errorHandler.js";
 import { AppError } from "./shared/errors/AppError.js";
 import { env } from "./config/env.js";
@@ -25,6 +27,7 @@ app.use(
 // Request body parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // HTTP request logging
 app.use(requestLogger);
@@ -37,6 +40,8 @@ app.get("/api/v1/health", (req, res) => {
     uptime: process.uptime(),
   });
 });
+
+app.use("/api/v1/auth", authRoutes);
 
 app.get("/api-docs.json", (req, res) => {
   res.json(openApiSpec);
