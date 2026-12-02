@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import requestLogger from "./middleware/requestLogger.js";
 import { errorHandler } from "./shared/errors/errorHandler.js";
 import { AppError } from "./shared/errors/AppError.js";
 import { env } from "./config/env.js";
@@ -22,6 +23,9 @@ app.use(
 // Request body parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// HTTP request logging
+app.use(requestLogger);
 
 app.get("/api/v1/health", (req, res) => {
   res.status(200).json({

@@ -1,6 +1,7 @@
 
 import type { ErrorRequestHandler } from "express";
 import { AppError } from "./AppError.js";
+import logger from "../../config/logger.js";
 
 export const errorHandler: ErrorRequestHandler = (
   err,
@@ -16,11 +17,10 @@ export const errorHandler: ErrorRequestHandler = (
     message = err.message;
   }
 
-  console.error("Error:", {
-    message: err.message,
-    path: req.originalUrl,
-    method: req.method,
-  });
+  logger.error(
+    { message: err.message, path: req.originalUrl, method: req.method },
+    "Error"
+  );
 
   res.status(statusCode).json({
     success: false,

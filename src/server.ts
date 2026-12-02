@@ -2,14 +2,13 @@
 import { env } from "./config/env.js";
 import { connectDB, disconnectDB } from "./infrastructure/database/connection.js";
 import app from "./app.js";
+import logger from "./config/logger.js";
 
 await connectDB();
 
 const server = app.listen(env.PORT, () => {
-  console.log(
-    `QueueLess server running on port ${env.PORT}`
-  );
-  console.log(`Environment: ${env.NODE_ENV}`);
+  logger.info(`QueueLess server running on port ${env.PORT}`);
+  logger.info(`Environment: ${env.NODE_ENV}`);
 });
 
 let isShuttingDown = false;
@@ -24,10 +23,10 @@ const shutdown = async (signal: string) => {
   }
   isShuttingDown = true;
 
-  console.log(`\n${signal} received. Starting graceful shutdown...`);
+  logger.info(`\n${signal} received. Starting graceful shutdown...`);
 
   shutdownTimer = setTimeout(() => {
-    console.log(
+    logger.warn(
       `Graceful shutdown timed out after ${SHUTDOWN_TIMEOUT_MS}ms. Force-closing connections...`
     );
     shutdownError = new Error(
@@ -47,10 +46,10 @@ const shutdown = async (signal: string) => {
         }
       });
     });
-    console.log("HTTP server closed");
+    logger.info("HTTP server closed");
   } catch (error) {
     const err = error as Error;
-    console.error("Error closing HTTP server:", err.message);
+    logger.error({ message: err.message }, "Error closing HTTP server");
     shutdownError = err;
   }
 
@@ -65,7 +64,7 @@ const shutdown = async (signal: string) => {
     await disconnectDB();
   } catch (error) {
     const err = error as Error;
-    console.error("Error disconnecting MongoDB:", err.message);
+    logger.error({ message: err.message }, "Error disconnecting MongoDB");
     if (!shutdownError) {
       shutdownError = err;
     }
