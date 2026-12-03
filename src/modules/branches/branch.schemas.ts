@@ -23,12 +23,6 @@ const branchContactSchema = z
   })
   .strict();
 
-export const organizationProfileUpdateSchema = z
-  .object({
-    name: branchNameSchema,
-  })
-  .strict();
-
 export const branchCreateSchema = z
   .object({
     name: branchNameSchema,
@@ -64,9 +58,6 @@ export const branchListQuerySchema = z
   })
   .strict();
 
-export type OrganizationProfileUpdateInput = z.infer<
-  typeof organizationProfileUpdateSchema
->;
 export type BranchCreateInput = z.infer<typeof branchCreateSchema>;
 export type BranchUpdateInput = z.infer<typeof branchUpdateSchema>;
 export type BranchParams = z.infer<typeof branchParamsSchema>;

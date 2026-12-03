@@ -4,31 +4,9 @@ import {
   branchListQuerySchema,
   branchParamsSchema,
   branchUpdateSchema,
-  organizationProfileUpdateSchema,
 } from "../modules/branches/branch.schemas.js";
 
-describe("Organization and branch request schemas", () => {
-  it("allows only a trimmed organization name for profile updates", () => {
-    expect(
-      organizationProfileUpdateSchema.safeParse({ name: "  North Clinic " })
-    ).toMatchObject({
-      success: true,
-      data: { name: "North Clinic" },
-    });
-    expect(
-      organizationProfileUpdateSchema.safeParse({
-        name: "North Clinic",
-        slug: "north-clinic",
-      }).success
-    ).toBe(false);
-    expect(
-      organizationProfileUpdateSchema.safeParse({
-        name: "North Clinic",
-        status: "suspended",
-      }).success
-    ).toBe(false);
-  });
-
+describe("Branch request schemas", () => {
   it("validates branch creation and normalizes contact email", () => {
     const parsed = branchCreateSchema.safeParse({
       name: "  Downtown ",

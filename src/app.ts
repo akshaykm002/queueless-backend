@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import swaggerUi from "swagger-ui-express";
 import requestLogger from "./middleware/requestLogger.js";
 import authRoutes from "./modules/auth/auth.routes.js";
+import organizationRoutes from "./modules/organizations/organization.routes.js";
 import { errorHandler } from "./shared/errors/errorHandler.js";
 import { AppError } from "./shared/errors/AppError.js";
 import { env } from "./config/env.js";
@@ -42,6 +43,7 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/organizations", organizationRoutes);
 
 app.get("/api-docs.json", (req, res) => {
   res.json(openApiSpec);
